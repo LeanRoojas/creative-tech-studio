@@ -1,30 +1,26 @@
 ---
-import Container from '../components/Container.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import '../styles/global.css';
-import { site, type Locale } from '../config/site';
-import { bootstrap } from '../content/bootstrap';
-interface Props { locale: Locale }
-const { locale } = Astro.props;
-const text = bootstrap[locale];
+import type { Locale } from '../config/site';
+import { siteContent } from '../content/site';
+interface Props { locale: Locale; title: string; description: string; languagePaths?: Partial<Record<Locale, string>> }
+const { locale, title, description, languagePaths } = Astro.props;
 ---
 <!doctype html>
 <html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={text.description} />
+    <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow" />
-    <title>{text.title}</title>
+    <link rel="icon" href="data:," />
+    <title>{title}</title>
   </head>
-  <body>
-    <a class="skip-link" href="#main">{text.skip}</a>
-    <header class="border-b border-sand p-6">
-      <nav aria-label={text.navigation} class="mx-auto flex max-w-3xl flex-wrap gap-6">
-        {Object.entries(site.locales).map(([code, entry]) => (
-          <a href={entry.path} lang={code} hreflang={code} aria-current={code === locale ? 'page' : undefined}>{entry.label}</a>
-        ))}
-      </nav>
-    </header>
-    <main id="main" tabindex="-1" class="section"><Container width="reading"><slot /></Container></main>
+  <body id="top">
+    <a class="skip-link" href="#main">{siteContent[locale].skip}</a>
+    <Header locale={locale} languagePaths={languagePaths} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer locale={locale} />
   </body>
 </html>

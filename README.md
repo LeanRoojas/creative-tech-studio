@@ -1,6 +1,6 @@
 # Creative Tech Studio
 
-Bootstrap WF-P002-002 aprobado. WF-P002-003.A incorpora fundamentos visuales y un Playground local, con aprobación visual del PO e integración autorizada. No es la homepage final ni contenido comercial aprobado.
+Fundamentos WF-P002-003.A y corrección Sand 003.A.1 aprobados e integrados. WF-P002-003.B transforma el bootstrap en la primera composición del portfolio: Header, Hero editorial y Footer, con aprobación visual y funcional del PO e integración autorizada.
 
 ## Entorno y comandos
 
@@ -20,9 +20,12 @@ Dependencias directas exactas: Astro 7.4.13, Tailwind CSS y @tailwindcss/vite 4.
 ## Estructura
 
 - src/config/site.ts: locales ES/EN y Creative Lab deshabilitado.
-- src/content/bootstrap.ts: textos explícitos de desarrollo tipados por idioma.
+- src/content/site.ts y home.ts: textos compartidos y de homepage, tipados por idioma.
 - src/layouts/BaseLayout.astro: documento, metadatos noindex y navegación nativa.
-- src/components/BootstrapPage.astro: shell compartido.
+- src/components/HomePage.astro: composición única consumida por ES/EN.
+- src/components/{Header,Navigation,LanguageSwitcher,Hero,Footer}.astro: estructura del producto.
+- src/config/navigation.ts: identificadores previstos; sin enlaces a secciones ausentes.
+- src/assets/editorial-workspace.jpg: fotografía de ambientación local; procedencia en docs/WF-P002-003B.md.
 - src/pages/index.astro y src/pages/en/index.astro: únicas rutas de producción.
 - src/styles/global.css: paleta Organic Technology, roles semánticos, tipografía y fundamentos de layout.
 - src/components/{Button,Container,Section,SectionHeading}.astro: componentes base tipados.
@@ -33,7 +36,7 @@ ES principal en / y EN en /en/. Navegación equivalente sin JavaScript cliente. 
 
 ## Fuentes y licencias
 
-Inter y Playfair Display reales, autoalojadas vía Fontsource, latin normal peso 400 únicamente (incluye ES/EN). Sin peticiones a Google Fonts en runtime. SIL Open Font License 1.1; textos originales en docs/licenses/. Procedencia npm @fontsource/inter y @fontsource/playfair-display 5.3.0; upstream https://github.com/rsms/inter y https://github.com/clauseggers/Playfair. Sin imágenes ni activos del PDF.
+Inter normal 400 y Playfair Display normal/cursiva 400 reales, autoalojadas vía Fontsource, latin (incluye ES/EN). Sin peticiones a Google Fonts en runtime. SIL Open Font License 1.1; textos originales en docs/licenses/. Procedencia npm @fontsource/inter y @fontsource/playfair-display 5.3.0; upstream https://github.com/rsms/inter y https://github.com/clauseggers/Playfair. Sin imágenes ni activos del PDF.
 
 Tokens aprobados: Ivory #F5F1E8, Sand #CBC3B3, Green #48594C, Terracotta #C17C5D, Black #202522. Terracotta reservado como acento, sin texto pequeño sobre Ivory.
 
@@ -41,11 +44,11 @@ Tokens aprobados: Ivory #F5F1E8, Sand #CBC3B3, Green #48594C, Terracotta #C17C5D
 
 Lab apagado y sin rutas, enlaces ni assets publicados. Su funcionalidad corresponde a 003. Sin backend, BD, CMS, auth, analytics, SPA, casos, servicios completos, contacto ni datos privados. Sin Docker, Coolify, infraestructura, despliegue o CI. Documentos privados de contexto excluidos del repositorio.
 
-La iteración A no implementa la homepage. Su integración a main está autorizada; las siguientes iteraciones requieren autorización propia del PO. QA integral, Lighthouse y WCAG corresponde a 005; este incremento no declara esos resultados. Sin nombre o logo definitivo ni material comercial inventado.
+La iteración B implementa solo Layout, Navigation y Hero. No existen aún #contact o #work: sus CTA están preparados en contenido pero no se renderizan sin href. Navigation no emite un menú vacío; Header muestra LR. e idiomas, sin desplegable ni JavaScript cliente. Las siguientes secciones e iteraciones requieren autorización propia del PO. QA integral, Lighthouse y WCAG corresponde a 005; este incremento no declara esos resultados. Sin nombre o logo definitivo ni datos de contacto inventados.
 
 Documentación técnica: https://docs.astro.build/en/install-and-setup/ y https://docs.astro.build/en/guides/styling/#tailwind. Versiones y engines consultados mediante npm view.
 
-Ver docs/validation.md para la evidencia histórica de bootstrap y docs/WF-P002-003A.md para el incremento actual.
+Ver docs/validation.md para el bootstrap, docs/WF-P002-003A.md para los fundamentos y docs/WF-P002-003B.md para Layout y Hero.
 
 ## Design Playground (solo desarrollo)
 

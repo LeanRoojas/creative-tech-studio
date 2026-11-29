@@ -1,0 +1,41 @@
+---
+import { Picture } from 'astro:assets';
+import photograph from '../assets/editorial-workspace.jpg';
+import Section from './Section.astro';
+import Button from './Button.astro';
+import type { HeroContent } from '../content/home';
+interface Props { content: HeroContent; headingId?: string; level?: 'h1' | 'h2' }
+const { content, headingId = 'hero-heading', level: Heading = 'h1' } = Astro.props;
+const actions = [content.primaryAction, content.secondaryAction];
+---
+<Section aria-labelledby={headingId} class="hero-section">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow hero-label">{content.label}</p>
+      <Heading id={headingId} class="text-display hero-title">{content.titleStart}{' '}<em>{content.titleEmphasis}</em></Heading>
+      <p class="hero-description">{content.description}</p>
+      {actions.some(action => action.href) && <div class="hero-actions">
+        {actions.map((action, index) => action.href && <Button href={action.href} variant={index === 0 ? 'primary' : 'text'}>{action.label}</Button>)}
+      </div>}
+    </div>
+    <figure class="hero-figure">
+      <Picture src={photograph} alt={content.photoAlt} formats={['webp']} fallbackFormat="jpg"
+        width={1080} height={1350} widths={[320, 480, 768, 1080, 1440]} fit="cover" position="center"
+        sizes="(min-width: 82rem) 32rem, (min-width: 64rem) 42vw, (min-width: 44rem) 40rem, calc(100vw - 2.5rem)"
+        loading="eager" fetchpriority="high" quality={80} class="hero-image" />
+      <figcaption class="mt-4 text-small">{content.photoCaption}</figcaption>
+    </figure>
+  </div>
+</Section>
+<style>
+  .hero-grid { display: grid; gap: 3rem; align-items: center; }
+  .hero-copy { min-width: 0; }
+  .hero-label { max-width: 28rem; margin-bottom: 1.5rem; }
+  .hero-title { max-width: 12ch; letter-spacing: -.035em; }
+  .hero-title em { font-style: italic; color: var(--interactive); }
+  .hero-description { max-width: 36rem; margin-top: 1.75rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
+  .hero-figure { width: 100%; max-width: 40rem; margin-inline: auto; }
+  .hero-figure :global(.hero-image) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center; }
+  @media (min-width: 64rem) { .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(3rem, 5vw, 5rem); } }
+</style>

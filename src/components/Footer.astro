@@ -1,0 +1,28 @@
+---
+import Container from './Container.astro';
+import Navigation from './Navigation.astro';
+import { site, type Locale } from '../config/site';
+import { siteContent } from '../content/site';
+import type { NavigationItem } from '../config/navigation';
+interface Props { locale: Locale; links?: readonly NavigationItem[]; topHref?: string }
+const { locale, links = siteContent[locale].links, topHref = '#top' } = Astro.props;
+const text = siteContent[locale];
+---
+<footer lang={locale} class="surface-dark site-footer">
+  <Container>
+    <div class="footer-main">
+      <div><a href={site.locales[locale].path} aria-label={text.home} class="footer-mark">LR.</a><p class="mt-4 max-w-prose text-small">{text.position}</p></div>
+      <p lang="en" class="font-display text-h3">Real problems.<br />Thoughtful solutions.</p>
+    </div>
+    <div class="footer-bottom">
+      <Navigation items={links} label={text.footerNavigation} />
+      <a class="inline-flex min-h-11 items-center text-small" href={topHref}>{text.backToTop}</a>
+    </div>
+  </Container>
+</footer>
+<style>
+  .site-footer { padding-block: calc(var(--section-space) / 1.5); }
+  .footer-main { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem 4rem; }
+  .footer-mark { display: inline-flex; min-height: 2.75rem; align-items: center; font-family: var(--font-display); font-size: 2rem; line-height: 1; text-decoration: none; }
+  .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+</style>

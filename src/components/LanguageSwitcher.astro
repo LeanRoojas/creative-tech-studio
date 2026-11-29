@@ -1,0 +1,19 @@
+---
+import { site, type Locale } from '../config/site';
+import { siteContent } from '../content/site';
+interface Props { locale: Locale; paths?: Partial<Record<Locale, string>> }
+const { locale, paths = {} } = Astro.props;
+---
+<nav aria-label={siteContent[locale].language} class="language-switcher">
+  <ul class="flex flex-wrap gap-2">
+    {Object.entries(site.locales).map(([code, entry]) => <li>
+      <a href={paths[code as Locale] ?? entry.path} lang={code} hreflang={code}
+        aria-label={entry.label} aria-current={code === locale ? 'page' : undefined}>{code.toUpperCase()}</a>
+    </li>)}
+  </ul>
+</nav>
+<style>
+  a { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; min-width: 2.75rem; padding: .5rem; font-size: var(--text-small); text-decoration: none; border-bottom: 1px solid transparent; }
+  a[aria-current='page'] { border-color: var(--interactive); text-decoration: underline; text-underline-offset: .35em; }
+  a:hover { background: var(--surface); color: var(--foreground); }
+</style>

@@ -1,5 +1,6 @@
 @import '@fontsource/inter/latin-400.css';
 @import '@fontsource/playfair-display/latin-400.css';
+@import '@fontsource/playfair-display/latin-400-italic.css';
 @import 'tailwindcss';
 @theme {
   --color-ivory: #F5F1E8;

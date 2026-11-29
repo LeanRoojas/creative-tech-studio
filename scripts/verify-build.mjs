@@ -21,6 +21,26 @@ try {
     assert(!html.includes('<script'));
     for (const href of ['/', '/en/', '#main']) assert(html.includes('href="' + href + '"'));
     assert(html.includes('id="main"'));
+    assert.equal((html.match(/<h1\b/g) ?? []).length, 1, 'One page heading');
+    assert(html.includes('<header') && html.includes('<footer'));
+    assert(!html.includes('Development baseline') && !html.includes('Base de desarrollo'));
+    for (const href of [...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(match => match[1])) {
+      if (href.startsWith('#')) assert(html.includes('id="' + href.slice(1) + '"'), 'Anchor target: ' + href);
+      else {
+        assert(href.startsWith('/') && !href.startsWith('//'), 'Local navigation only');
+        assert.equal((await fetch('http://127.0.0.1:4329' + href)).status, 200);
+      }
+    }
+    assert(!/href="#(contact|work)"/.test(html), 'Deferred hero CTAs must stay hidden');
+    const images = [...html.matchAll(/<img\b[^>]*>/g)].map(match => match[0]);
+    assert.equal(images.length, 1, 'One editorial hero image');
+    for (const attribute of ['width="1080"', 'height="1350"', 'loading="eager"', 'fetchpriority="high"']) assert(images[0].includes(attribute));
+    const imagePaths = new Set([...html.matchAll(/(?:src|srcset)="([^"]+)"/g)].flatMap(match => match[1].split(',').map(entry => entry.trim().split(/\s+/)[0])));
+    assert([...imagePaths].some(path => path.endsWith('.webp')) && [...imagePaths].some(path => path.endsWith('.jpg')));
+    for (const imagePath of imagePaths) {
+      assert(imagePath.startsWith('/_astro/'), 'Hero images must be local');
+      assert.equal((await fetch('http://127.0.0.1:4329' + imagePath)).status, 200);
+    }
     assert(!/href="[^"]*(lab|journal|solutions)/i.test(html));
     const resources = [...html.matchAll(/href="(\/_astro\/[^\"]+\.css)"/g)];
     assert(resources.length > 0);
@@ -29,9 +49,9 @@ try {
       assert.equal(cssResponse.status, 200);
       const css = await cssResponse.text();
       assert(css.includes('Playfair Display') && css.includes('Inter'));
-      assert(css.includes('.p-6'));
+      assert(css.includes('.text-small'), 'Tailwind typography utility');
       const fonts = [...css.matchAll(/url\(([^)]+\.woff2)\)/g)];
-      assert(fonts.length >= 2);
+      assert(fonts.length >= 3, 'Inter normal, Playfair normal and real italic');
       for (const font of fonts) {
         const url = new URL(font[1].replaceAll('"', ''), 'http://127.0.0.1:4329' + match[1]);
         assert.equal((await fetch(url)).status, 200);

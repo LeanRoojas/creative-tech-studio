@@ -1,0 +1,8 @@
+---
+import type { NavigationItem } from '../config/navigation';
+interface Props { items: readonly NavigationItem[]; label: string }
+const { items, label } = Astro.props;
+---
+{items.length > 0 && <nav aria-label={label}><ul class="flex flex-wrap items-center gap-x-6 gap-y-2 text-small">
+  {items.map(({ label, href }) => <li><a class="inline-flex min-h-11 items-center" href={href}>{label}</a></li>)}
+</ul></nav>}

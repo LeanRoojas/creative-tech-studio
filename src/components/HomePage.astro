@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from './Hero.astro';
+import { homeContent } from '../content/home';
+import type { Locale } from '../config/site';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const text = homeContent[locale];
+---
+<BaseLayout locale={locale} title={text.title} description={text.description}>
+  <Hero content={text.hero} />
+</BaseLayout>

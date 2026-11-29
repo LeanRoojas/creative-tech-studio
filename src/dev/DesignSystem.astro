@@ -4,6 +4,9 @@ import Container from '../components/Container.astro';
 import Section from '../components/Section.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Button from '../components/Button.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import { homeContent } from '../content/home';
 const palette = [
   ['Warm Ivory', '#F5F1E8', 'bg-ivory', 'Fondo principal'],
   ['Natural Sand', '#CBC3B3', 'bg-sand', 'Superficie secundaria'],
@@ -41,6 +44,7 @@ const scale = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="data:," />
     <meta name="description" content="Playground local de los fundamentos visuales de Creative Tech Studio." />
     <title>Design System · Creative Tech Studio</title>
   </head>
@@ -87,7 +91,7 @@ const scale = [
         </div>
       </Section>
       <Section aria-labelledby="type" class="border-t border-sand">
-        <SectionHeading id="type" label="Tipografía / Playfair Display + Inter" title="Expresión editorial. Lectura sencilla." description="Fuentes reales y locales, en peso 400. Escala fluida entre 320 y 1440 px; tamaños expresados en rem y sin alturas rígidas." />
+        <SectionHeading id="type" label="Tipografía / Playfair Display + Inter" title="Expresión editorial. Lectura sencilla." description="Fuentes reales y locales, en peso 400; Playfair Display añade cursiva real para el Hero. Escala fluida entre 320 y 1440 px; tamaños expresados en rem y sin alturas rígidas." />
         <div class="mt-10">
           {scale.map(([name, size, classes, text]) => <div class="type-row"><p class="text-small">{name}<br />{size} px de referencia</p><p class={classes}>{text}</p></div>)}
         </div>
@@ -131,8 +135,20 @@ const scale = [
       </Section>
       <Section spacing="compact" width="reading" aria-labelledby="closing">
         <SectionHeading id="closing" level="h2" label="Muestra / Ancho de lectura" title="Los detalles también comunican." description="Este espacio existe para revisar los fundamentos antes de componer el producto. Probá las superficies, el escalado del texto y la navegación con teclado." />
-        <div class="actions mt-6"><Button href="#palette" variant="text">Volver a la paleta</Button><Button href="/" variant="text">Ver bootstrap en español</Button><Button href="/en/" variant="text" lang="en">View English bootstrap</Button></div>
+        <div class="actions mt-6"><Button href="#palette" variant="text">Volver a la paleta</Button><Button href="/" variant="text">Ver homepage en español</Button><Button href="/en/" variant="text" lang="en">View English homepage</Button></div>
       </Section>
+      <Section aria-labelledby="product-components">
+        <SectionHeading id="product-components" label="WF-P002-003.B / Componentes reales" title="Layout, navegación y Hero." description="El Header de producción muestra únicamente identidad e idiomas. Esta muestra usa destinos existentes del Playground para probar la navegación y las dos acciones del Hero." />
+      </Section>
+      <Header locale="es" links={[{ label: 'Identidad y color', href: '#palette' }, { label: 'Tipografía', href: '#type' }]} />
+      <Hero level="h2" headingId="hero-preview" content={{ ...homeContent.es.hero,
+        primaryAction: { ...homeContent.es.hero.primaryAction, href: '#palette' },
+        secondaryAction: { ...homeContent.es.hero.secondaryAction, href: '#type' },
+      }} />
+      <Section spacing="compact" aria-labelledby="language-example">
+        <SectionHeading id="language-example" level="h2" title="Header en inglés" description="La misma composición recibe textos y destinos por props. Sin menú desplegable: los enlaces disponibles caben en una navegación que fluye en varias líneas." />
+      </Section>
+      <Header locale="en" links={[{ label: 'Typography', href: '#type' }]} />
     </main>
   </body>
 </html>
