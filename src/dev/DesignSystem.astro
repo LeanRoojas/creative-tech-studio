@@ -16,7 +16,8 @@ const roles = [
   ['foreground', 'Black', 'Ivory', 'Texto de lectura'],
   ['surface', 'Sand', 'Green', 'Superficie de apoyo'],
   ['border', 'Green', 'Sand', 'Borde funcional'],
-  ['primary', 'Green', 'Ivory', 'Acción y enlaces'],
+  ['primary', 'Green', 'Ivory', 'Fondo de acción primaria'],
+  ['interactive', 'Green', 'Ivory', 'Texto de enlaces y controles'],
   ['primary-foreground', 'Ivory', 'Black', 'Texto sobre acción'],
   ['primary-hover', 'Black', 'Sand', 'Acción al pasar el puntero'],
   ['focus', 'Green', 'Ivory', 'Contorno de foco'],
@@ -78,6 +79,7 @@ const scale = [
         <div class="role-list mt-10">
           {roles.map(([token, light, dark, purpose]) => <div class="role-row"><p class="text-small"><code>{token}</code></p><p class="text-small">Claro: {light}<br />Oscuro: {dark}</p><p class="text-small">{purpose}</p></div>)}
         </div>
+        <p class="mt-6 text-small">En Sand, interactive usa Forest Black para enlaces y controles sin relleno (utilidad text-interactive). El fondo primary conserva Forest Green con texto Warm Ivory; el foco conserva Forest Green.</p>
         <div class="examples mt-10">
           <div class="example surface-light border border-border rounded-panel"><h3 class="mb-4">Lectura clara</h3><p>Forest Black sobre Warm Ivory.</p><a href="#controls">Probar los controles</a></div>
           <div class="example surface-dark rounded-panel"><h3 class="mb-4">Profundidad editorial</h3><p>Warm Ivory sobre Forest Black.</p><a href="#controls">Probar los controles</a></div>
@@ -106,11 +108,12 @@ const scale = [
         <SectionHeading id="controls" label="Componentes / Button, Container, Section, SectionHeading" title="Acciones claras en cada superficie." description="Los enlaces navegan y los botones actúan. Usá Tab para recorrer los controles y Enter o Espacio para activar los botones. Los deshabilitados conservan contraste y muestran un borde discontinuo." />
         <p class="mt-6 text-small">Hover: cambio de fondo o subrayado. Foco: contorno separado de 3 px. Transiciones: 150 ms; se eliminan con movimiento reducido.</p>
         <div class="examples mt-10" id="states">
-          {(['light', 'dark'] as const).map(tone => <div class:list={['example rounded-panel border border-border', `surface-${tone}`]}>
-            <h3 class="mb-6">{tone === 'light' ? 'Superficie clara' : 'Superficie oscura'}</h3>
+          {(['light', 'dark', 'sand'] as const).map(tone => <div class:list={['example rounded-panel border border-border', `surface-${tone}`]}>
+            <h3 class="mb-6">Superficie {{ light: 'clara', dark: 'oscura', sand: 'Sand' }[tone]}</h3>
+            <p class="mb-6"><a href="#composition">Enlace de lectura</a></p>
             <div class="actions mb-6"><Button href="#composition">Enlace primario</Button><Button href="#composition" variant="secondary">Enlace secundario</Button><Button href="#composition" variant="text">Enlace de texto</Button></div>
             <form action="/dev/design-system/#states" method="get">
-              <label for={`sample-${tone}`} class="text-small block mb-2">Texto de prueba ({tone === 'light' ? 'claro' : 'oscuro'})</label>
+              <label for={`sample-${tone}`} class="text-small block mb-2">Texto de prueba ({{ light: 'claro', dark: 'oscuro', sand: 'Sand' }[tone]})</label>
               <input id={`sample-${tone}`} name="sample" value="Claridad" maxlength="80" class="sample-input" />
               <p class="text-small mt-2 mb-4">Editá y restaurá el texto. El envío local recarga esta muestra; no guarda datos.</p>
               <div class="actions"><Button type="submit">Enviar muestra</Button><Button type="reset" variant="secondary">Restaurar</Button><Button type="reset" variant="text">Restaurar texto</Button></div>
