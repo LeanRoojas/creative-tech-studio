@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from './SectionHeading.astro';
 import { bootstrap } from '../content/bootstrap';
 import type { Locale } from '../config/site';
 interface Props { locale: Locale }
@@ -7,6 +8,5 @@ const { locale } = Astro.props;
 const text = bootstrap[locale];
 ---
 <BaseLayout locale={locale}>
-  <h1 class="mb-6 font-display text-4xl sm:text-5xl">{text.heading}</h1>
-  <p class="max-w-prose leading-relaxed">{text.notice}</p>
+  <SectionHeading level="h1" title={text.heading} description={text.notice} />
 </BaseLayout>

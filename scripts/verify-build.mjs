@@ -39,7 +39,11 @@ try {
     }
     console.log('PASS HTTP 200 ' + path + ': lang=' + lang + ', navigation, noindex, Tailwind CSS, fonts, no client JS');
   }
-  for (const path of ['/lab/', '/en/lab/', '/journal/', '/solutions/']) assert.equal((await fetch('http://127.0.0.1:4329' + path)).status, 404);
+  for (const path of ['/lab/', '/en/lab/', '/journal/', '/solutions/', '/dev/design-system/']) assert.equal((await fetch('http://127.0.0.1:4329' + path)).status, 404);
+  assert(!fs.existsSync('dist/dev'), 'Development routes must not be emitted');
+  for (const htmlPath of ['dist/index.html', 'dist/en/index.html']) {
+    assert(!fs.readFileSync(htmlPath, 'utf8').includes('/dev/design-system'), 'No public playground navigation');
+  }
   console.log('PASS excluded routes: HTTP 404');
   const css = fs.readFileSync('src/styles/global.css', 'utf8');
   for (const token of ['#F5F1E8', '#CBC3B3', '#48594C', '#C17C5D', '#202522']) assert(css.includes(token));

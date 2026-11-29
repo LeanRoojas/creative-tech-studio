@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+type Shared = { variant?: 'primary' | 'secondary' | 'text'; class?: string };
+type Props = Shared & (
+  | (Omit<HTMLAttributes<'a'>, 'href' | 'type'> & { href: string; disabled?: never })
+  | (HTMLAttributes<'button'> & { href?: never })
+);
+const { variant = 'primary', class: className, ...attributes } = Astro.props;
+const classes = ['button', `button--${variant}`, className];
+---
+{typeof attributes.href === 'string'
+  ? <a class:list={classes} {...attributes}><slot /></a>
+  : <button class:list={classes} type={attributes.type ?? 'button'} {...attributes}><slot /></button>}

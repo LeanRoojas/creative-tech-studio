@@ -1,0 +1,159 @@
+---
+import '../styles/global.css';
+import Container from '../components/Container.astro';
+import Section from '../components/Section.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Button from '../components/Button.astro';
+const palette = [
+  ['Warm Ivory', '#F5F1E8', 'bg-ivory', 'Fondo principal'],
+  ['Natural Sand', '#CBC3B3', 'bg-sand', 'Superficie secundaria'],
+  ['Forest Green', '#48594C', 'bg-green', 'Identidad y acción'],
+  ['Terracotta', '#C17C5D', 'bg-terracotta', 'Acento expresivo'],
+  ['Forest Black', '#202522', 'bg-black', 'Texto y fondo oscuro'],
+];
+const roles = [
+  ['background', 'Ivory', 'Black', 'Fondo de la sección'],
+  ['foreground', 'Black', 'Ivory', 'Texto de lectura'],
+  ['surface', 'Sand', 'Green', 'Superficie de apoyo'],
+  ['border', 'Green', 'Sand', 'Borde funcional'],
+  ['primary', 'Green', 'Ivory', 'Acción y enlaces'],
+  ['primary-foreground', 'Ivory', 'Black', 'Texto sobre acción'],
+  ['primary-hover', 'Black', 'Sand', 'Acción al pasar el puntero'],
+  ['focus', 'Green', 'Ivory', 'Contorno de foco'],
+  ['accent', 'Terracotta', 'Terracotta', 'Detalle decorativo'],
+  ['dark-background', 'Black', 'Black', 'Fondo oscuro fijo'],
+  ['dark-foreground', 'Ivory', 'Ivory', 'Texto claro fijo'],
+];
+const scale = [
+  ['Display', '40–72', 'text-display font-display', 'Tecnología con sentido humano.'],
+  ['H1', '36–56', 'text-h1 font-display', 'Un lenguaje visual compartido.'],
+  ['H2', '30–44', 'text-h2 font-display', 'Claridad en cada detalle.'],
+  ['H3', '24–28', 'text-h3 font-display', 'Espacio para las ideas.'],
+  ['Body', '16–18', 'text-body', 'Diseñar con atención también es hacer las cosas más fáciles de comprender.'],
+  ['Small', '14', 'text-small', 'Inter · navegación, etiquetas y controles.'],
+  ['Caption', '12', 'text-caption', 'Nota secundaria · Creative Tech Studio · 2026'],
+];
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Playground local de los fundamentos visuales de Creative Tech Studio." />
+    <title>Design System · Creative Tech Studio</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <header class="border-b border-border py-6">
+      <Container class="flex flex-wrap items-center justify-between gap-4">
+        <p class="text-small">Creative Tech Studio / Design foundations</p>
+        <p class="text-small">WF-P002-003.A · Desarrollo local</p>
+      </Container>
+    </header>
+    <main id="main" tabindex="-1">
+      <Section aria-labelledby="intro">
+        <div class="intro-grid">
+          <div>
+            <SectionHeading level="h1" id="intro" label="Human-Centered Technology Studio" title="Un sistema pensado para las personas." description="Color, tipografía y componentes para construir con claridad, precisión y sensibilidad humana." />
+            <p class="mt-6 text-small max-w-prose">Playground de desarrollo. Las composiciones son muestras de diseño; el contenido comercial y la homepage se revisarán en próximas iteraciones.</p>
+          </div>
+          <nav aria-label="Contenido del Playground" class="index-nav">
+            <p class="eyebrow mb-4">Explorar los fundamentos</p>
+            <a href="#palette">Identidad y color</a><a href="#roles">Roles semánticos</a><a href="#type">Tipografía</a><a href="#layout">Espacio y contenedores</a><a href="#controls">Componentes y estados</a><a href="#composition">Composición editorial</a>
+          </nav>
+        </div>
+      </Section>
+      <Section tone="sand" aria-labelledby="palette">
+        <SectionHeading id="palette" label="Identidad / Organic Technology" title="Una paleta natural y precisa." description="Cinco colores, con roles claros. Terracotta aporta calidez como acento; los contrastes más fuertes sostienen la lectura y la interacción." />
+        <div class="swatches mt-10">
+          {palette.map(([name, hex, color, role]) => <div class="swatch">
+            <div class:list={['swatch-color', color]} aria-hidden="true"></div>
+            <div class="p-4"><h3 class="font-sans text-base">{name}</h3><p class="text-small mt-1">{hex}</p><p class="text-small mt-3">{role}</p></div>
+          </div>)}
+        </div>
+      </Section>
+      <Section aria-labelledby="roles">
+        <SectionHeading id="roles" label="Tokens / Aplicación" title="El color sigue a su función." description="Los roles cambian con la superficie. Las utilidades de Tailwind, como bg-background o text-foreground, comparten estos mismos valores." />
+        <div class="role-list mt-10">
+          {roles.map(([token, light, dark, purpose]) => <div class="role-row"><p class="text-small"><code>{token}</code></p><p class="text-small">Claro: {light}<br />Oscuro: {dark}</p><p class="text-small">{purpose}</p></div>)}
+        </div>
+        <div class="examples mt-10">
+          <div class="example surface-light border border-border rounded-panel"><h3 class="mb-4">Lectura clara</h3><p>Forest Black sobre Warm Ivory.</p><a href="#controls">Probar los controles</a></div>
+          <div class="example surface-dark rounded-panel"><h3 class="mb-4">Profundidad editorial</h3><p>Warm Ivory sobre Forest Black.</p><a href="#controls">Probar los controles</a></div>
+          <div class="example surface-sand rounded-panel"><h3 class="mb-4">Calidez y pausa</h3><p>Forest Black sobre Natural Sand.</p><p class="mt-4 text-small">Sand y Terracotta no se usan como texto sobre Ivory.</p></div>
+        </div>
+      </Section>
+      <Section aria-labelledby="type" class="border-t border-sand">
+        <SectionHeading id="type" label="Tipografía / Playfair Display + Inter" title="Expresión editorial. Lectura sencilla." description="Fuentes reales y locales, en peso 400. Escala fluida entre 320 y 1440 px; tamaños expresados en rem y sin alturas rígidas." />
+        <div class="mt-10">
+          {scale.map(([name, size, classes, text]) => <div class="type-row"><p class="text-small">{name}<br />{size} px de referencia</p><p class={classes}>{text}</p></div>)}
+        </div>
+        <div class="examples mt-10">
+          <div class="example surface-sand rounded-panel"><p class="eyebrow mb-4">Español</p><h3>Ideas claras, decisiones cuidadas.</h3><p class="mt-4">Ñandú, diseño, tecnología, autonomía. ¿Cómo podemos hacerlo más sencillo?</p></div>
+          <div class="example surface-dark rounded-panel" lang="en"><p class="eyebrow mb-4">English</p><h3>Real problems. Thoughtful solutions.</h3><p class="mt-4">A shared visual language brings clarity to every interaction, with room for curiosity.</p></div>
+        </div>
+      </Section>
+      <Section tone="sand" aria-labelledby="layout">
+        <SectionHeading id="layout" label="Layout / Ritmo y espacio" title="Espacio para comprender." description="Base de espaciado de 0,25 rem; contenedor amplio de 75 rem y ancho de lectura de 42 rem, más padding horizontal fluido de 1,25 a 3 rem." />
+        <div class="space-list mt-10">
+          {[1, 2, 4, 6, 8, 12, 16, 24].map(step => <div class="space-row"><span class="text-small">{step} · {step / 4} rem</span><div class="bg-green rounded-control h-4" style={`width: ${step / 4}rem`} aria-hidden="true"></div></div>)}
+        </div>
+        <div class="mt-10 border border-border rounded-panel py-6"><Container width="reading"><p class="eyebrow mb-4">Container / reading</p><p>Una columna de lectura limita la longitud de las líneas. El contenedor amplio organiza las composiciones y ambos conservan márgenes consistentes.</p></Container></div>
+        <p class="mt-6 text-small">Secciones: 3–6 rem de separación vertical; variante compacta: la mitad. Radios: 0,25 rem en controles y 0,5 rem en paneles. Borde funcional: 1 px.</p>
+      </Section>
+      <Section aria-labelledby="controls">
+        <SectionHeading id="controls" label="Componentes / Button, Container, Section, SectionHeading" title="Acciones claras en cada superficie." description="Los enlaces navegan y los botones actúan. Usá Tab para recorrer los controles y Enter o Espacio para activar los botones. Los deshabilitados conservan contraste y muestran un borde discontinuo." />
+        <p class="mt-6 text-small">Hover: cambio de fondo o subrayado. Foco: contorno separado de 3 px. Transiciones: 150 ms; se eliminan con movimiento reducido.</p>
+        <div class="examples mt-10" id="states">
+          {(['light', 'dark'] as const).map(tone => <div class:list={['example rounded-panel border border-border', `surface-${tone}`]}>
+            <h3 class="mb-6">{tone === 'light' ? 'Superficie clara' : 'Superficie oscura'}</h3>
+            <div class="actions mb-6"><Button href="#composition">Enlace primario</Button><Button href="#composition" variant="secondary">Enlace secundario</Button><Button href="#composition" variant="text">Enlace de texto</Button></div>
+            <form action="/dev/design-system/#states" method="get">
+              <label for={`sample-${tone}`} class="text-small block mb-2">Texto de prueba ({tone === 'light' ? 'claro' : 'oscuro'})</label>
+              <input id={`sample-${tone}`} name="sample" value="Claridad" maxlength="80" class="sample-input" />
+              <p class="text-small mt-2 mb-4">Editá y restaurá el texto. El envío local recarga esta muestra; no guarda datos.</p>
+              <div class="actions"><Button type="submit">Enviar muestra</Button><Button type="reset" variant="secondary">Restaurar</Button><Button type="reset" variant="text">Restaurar texto</Button></div>
+            </form>
+            <div class="actions mt-6" aria-label="Ejemplos deshabilitados"><Button disabled>No disponible</Button><Button disabled variant="secondary">No disponible</Button><Button disabled variant="text">No disponible</Button></div>
+          </div>)}
+        </div>
+        <details class="mt-8"><summary class="cursor-pointer">Notas sobre los componentes</summary><p class="mt-4 max-w-prose">SectionHeading permite h1, h2 y h3. Section organiza las superficies light, sand y dark; Container limita el ancho. Button admite atributos HTML nativos y no ofrece enlaces deshabilitados.</p></details>
+      </Section>
+      <Section tone="dark" aria-labelledby="composition">
+        <div class="intro-grid">
+          <SectionHeading id="composition" label="Composición / Muestra editorial" title="Claridad, con espacio para la curiosidad." description="Un título expresivo, una lectura cómoda y una acción reconocible. Los mismos fundamentos, en una superficie distinta." />
+          <div class="border-l-4 border-accent pl-6" lang="en"><p class="text-h3 font-display">Thoughtful by design.</p><p class="mt-4">Simple foundations make room for meaningful ideas.</p><div class="mt-6"><Button href="#intro" variant="secondary">Back to the beginning</Button></div></div>
+        </div>
+      </Section>
+      <Section spacing="compact" width="reading" aria-labelledby="closing">
+        <SectionHeading id="closing" level="h2" label="Muestra / Ancho de lectura" title="Los detalles también comunican." description="Este espacio existe para revisar los fundamentos antes de componer el producto. Probá las superficies, el escalado del texto y la navegación con teclado." />
+        <div class="actions mt-6"><Button href="#palette" variant="text">Volver a la paleta</Button><Button href="/" variant="text">Ver bootstrap en español</Button><Button href="/en/" variant="text" lang="en">View English bootstrap</Button></div>
+      </Section>
+    </main>
+  </body>
+</html>
+<style>
+  .intro-grid { display: grid; gap: 3rem; align-items: start; }
+  .index-nav { border-top: .25rem solid var(--color-terracotta); padding-top: 1.5rem; }
+  .index-nav a { display: block; padding-block: .5rem; font-size: var(--text-small); }
+  .swatches { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+  .swatch { border: 1px solid var(--border); border-radius: var(--radius-panel); overflow: hidden; }
+  .swatch-color { height: 7rem; border-bottom: 1px solid var(--border); }
+  .role-row { display: grid; gap: .5rem 2rem; padding-block: 1rem; border-bottom: 1px solid var(--color-sand); }
+  code { overflow-wrap: anywhere; }
+  .examples { display: grid; gap: 1.5rem; }
+  .example { padding: clamp(1.25rem, 3vw, 2rem); min-width: 0; }
+  .type-row { display: grid; gap: 1rem; padding-block: 2rem; border-top: 1px solid var(--color-sand); }
+  .space-list { display: grid; gap: 1rem; }
+  .space-row { display: grid; grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); align-items: center; gap: 1rem; }
+  .space-row > div { max-width: 100%; }
+  .actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: start; }
+  .sample-input { width: 100%; min-height: 2.75rem; border: 1px solid var(--border); border-radius: var(--radius-control); padding: .625rem; background: var(--background); color: var(--foreground); font: inherit; }
+  @media (min-width: 48rem) {
+    .intro-grid { grid-template-columns: 1.6fr 1fr; gap: 4rem; }
+    .examples { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+    .role-row { grid-template-columns: 1fr 1fr 1fr; }
+    .type-row { grid-template-columns: 10rem minmax(0, 1fr); gap: 2rem; }
+  }
+</style>

@@ -1,6 +1,6 @@
-# Creative Tech Studio — WF-P002-002
+# Creative Tech Studio
 
-Bootstrap estático de desarrollo, pendiente de revisión del PO. No es la homepage final ni contenido comercial aprobado.
+Bootstrap WF-P002-002 aprobado. WF-P002-003.A incorpora fundamentos visuales y un Playground local, con aprobación visual del PO e integración autorizada. No es la homepage final ni contenido comercial aprobado.
 
 ## Entorno y comandos
 
@@ -23,8 +23,10 @@ Dependencias directas exactas: Astro 7.4.13, Tailwind CSS y @tailwindcss/vite 4.
 - src/content/bootstrap.ts: textos explícitos de desarrollo tipados por idioma.
 - src/layouts/BaseLayout.astro: documento, metadatos noindex y navegación nativa.
 - src/components/BootstrapPage.astro: shell compartido.
-- src/pages/index.astro y src/pages/en/index.astro: únicas rutas.
-- src/styles/global.css: tokens Organic Technology exactos y estilos mínimos.
+- src/pages/index.astro y src/pages/en/index.astro: únicas rutas de producción.
+- src/styles/global.css: paleta Organic Technology, roles semánticos, tipografía y fundamentos de layout.
+- src/components/{Button,Container,Section,SectionHeading}.astro: componentes base tipados.
+- src/dev/DesignSystem.astro: Playground registrado por astro.config.mjs exclusivamente en desarrollo.
 - docs/: licencias de fuentes y evidencia de validación.
 
 ES principal en / y EN en /en/. Navegación equivalente sin JavaScript cliente. Sin anclas a secciones inexistentes, canonical, sitemap ni dominio público ficticio. noindex, nofollow para laboratorio.
@@ -39,8 +41,25 @@ Tokens aprobados: Ivory #F5F1E8, Sand #CBC3B3, Green #48594C, Terracotta #C17C5D
 
 Lab apagado y sin rutas, enlaces ni assets publicados. Su funcionalidad corresponde a 003. Sin backend, BD, CMS, auth, analytics, SPA, casos, servicios completos, contacto ni datos privados. Sin Docker, Coolify, infraestructura, despliegue o CI. Documentos privados de contexto excluidos del repositorio.
 
-WF-P002-003 requiere autorización propia: homepage V06, secciones y contenido aprobado. QA integral responsive, Lighthouse y WCAG corresponde a 005; este bootstrap no declara esos resultados. Sin nombre o logo definitivo ni material comercial inventado.
+La iteración A no implementa la homepage. Su integración a main está autorizada; las siguientes iteraciones requieren autorización propia del PO. QA integral, Lighthouse y WCAG corresponde a 005; este incremento no declara esos resultados. Sin nombre o logo definitivo ni material comercial inventado.
 
 Documentación técnica: https://docs.astro.build/en/install-and-setup/ y https://docs.astro.build/en/guides/styling/#tailwind. Versiones y engines consultados mediante npm view.
 
-Ver docs/validation.md para resultados, decisiones y tiempos. Ticket pendiente de aprobación del PO; no iniciar el siguiente automáticamente.
+Ver docs/validation.md para la evidencia histórica de bootstrap y docs/WF-P002-003A.md para el incremento actual.
+
+## Design Playground (solo desarrollo)
+
+En PowerShell usar el ejecutable `.cmd` si la política de ejecución bloquea `pnpm.ps1`:
+
+```powershell
+$env:ASTRO_TELEMETRY_DISABLED = '1'
+pnpm.cmd dev
+```
+
+Abrir http://127.0.0.1:4321/dev/design-system/ (confirmar el puerto que imprime Astro si está ocupado). Detener con Ctrl+C. La variable evita que la telemetría intente escribir configuración fuera del proyecto; solo afecta esta sesión.
+
+La ruta se inyecta únicamente con `command === 'dev'`; el archivo vive fuera de `src/pages`. El build y preview no la registran. `node scripts/verify-build.mjs` verifica su ausencia física y HTTP 404, además de las comprobaciones previas. No hay enlaces desde las páginas públicas.
+
+Button usa `href` para enlaces, sin opción disabled; sin `href` produce un botón nativo (`type="button"` por defecto, admite submit/reset). Variantes primary, secondary y text. Section ofrece tonos light/sand/dark y espaciado normal/compact; Container, anchos wide/reading; SectionHeading, h1/h2/h3 con etiqueta y descripción opcionales. Los colores de acción y foco se adaptan a la superficie. Las utilidades Tailwind `bg-background`, `text-foreground`, `bg-primary`, `text-primary-foreground`, `border-border` y `outline-focus` usan los mismos roles.
+
+El Playground muestra reset y envío GET nativos: este último recarga la muestra local y no guarda datos. No incorpora scripts propios ni frameworks; el servidor de desarrollo añade sus herramientas habituales de Astro/Vite.

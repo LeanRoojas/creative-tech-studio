@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Container from './Container.astro';
+interface Props extends HTMLAttributes<'section'> {
+  tone?: 'light' | 'sand' | 'dark';
+  spacing?: 'normal' | 'compact';
+  width?: 'wide' | 'reading';
+}
+const { tone = 'light', spacing = 'normal', width = 'wide', class: className, ...attributes } = Astro.props;
+---
+<section class:list={['section', `surface-${tone}`, { 'section--compact': spacing === 'compact' }, className]} {...attributes}>
+  <Container width={width}><slot /></Container>
+</section>
