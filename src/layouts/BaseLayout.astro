@@ -1,0 +1,31 @@
+---
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/playfair-display/latin-400.css';
+import '../styles/global.css';
+import { site, type Locale } from '../config/site';
+import { bootstrap } from '../content/bootstrap';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const text = bootstrap[locale];
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={text.description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{text.title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{text.skip}</a>
+    <header class="border-b border-sand p-6">
+      <nav aria-label={text.navigation} class="mx-auto flex max-w-3xl flex-wrap gap-6">
+        {Object.entries(site.locales).map(([code, entry]) => (
+          <a href={entry.path} lang={code} hreflang={code} aria-current={code === locale ? 'page' : undefined}>{entry.label}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="main" tabindex="-1" class="mx-auto max-w-3xl px-6 py-16"><slot /></main>
+  </body>
+</html>
