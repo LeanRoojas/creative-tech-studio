@@ -7,6 +7,11 @@ import Button from '../components/Button.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import { homeContent } from '../content/home';
+import { businessContent } from '../content/business';
+import ChallengeList from '../components/ChallengeList.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import DigitalEmpowerment from '../components/DigitalEmpowerment.astro';
 const palette = [
   ['Warm Ivory', '#F5F1E8', 'bg-ivory', 'Fondo principal'],
   ['Natural Sand', '#CBC3B3', 'bg-sand', 'Superficie secundaria'],
@@ -65,7 +70,7 @@ const scale = [
           </div>
           <nav aria-label="Contenido del Playground" class="index-nav">
             <p class="eyebrow mb-4">Explorar los fundamentos</p>
-            <a href="#palette">Identidad y color</a><a href="#roles">Roles semánticos</a><a href="#type">Tipografía</a><a href="#layout">Espacio y contenedores</a><a href="#controls">Componentes y estados</a><a href="#composition">Composición editorial</a>
+            <a href="#palette">Identidad y color</a><a href="#roles">Roles semánticos</a><a href="#type">Tipografía</a><a href="#layout">Espacio y contenedores</a><a href="#controls">Componentes y estados</a><a href="#composition">Composición editorial</a><a href="#business-preview">Business & Services</a>
           </nav>
         </div>
       </Section>
@@ -138,9 +143,9 @@ const scale = [
         <div class="actions mt-6"><Button href="#palette" variant="text">Volver a la paleta</Button><Button href="/" variant="text">Ver homepage en español</Button><Button href="/en/" variant="text" lang="en">View English homepage</Button></div>
       </Section>
       <Section aria-labelledby="product-components">
-        <SectionHeading id="product-components" label="WF-P002-003.B / Componentes reales" title="Layout, navegación y Hero." description="El Header de producción muestra únicamente identidad e idiomas. Esta muestra usa destinos existentes del Playground para probar la navegación y las dos acciones del Hero." />
+        <SectionHeading id="product-components" label="WF-P002-003.B–C / Componentes reales" title="Layout, navegación y Hero." description="El Header incorpora navegación real a las secciones de la homepage. Las acciones de la muestra del Hero utilizan destinos existentes del Playground." />
       </Section>
-      <Header locale="es" links={[{ label: 'Identidad y color', href: '#palette' }, { label: 'Tipografía', href: '#type' }]} />
+      <Header locale="es" />
       <Hero level="h2" headingId="hero-preview" content={{ ...homeContent.es.hero,
         primaryAction: { ...homeContent.es.hero.primaryAction, href: '#palette' },
         secondaryAction: { ...homeContent.es.hero.secondaryAction, href: '#type' },
@@ -148,7 +153,20 @@ const scale = [
       <Section spacing="compact" aria-labelledby="language-example">
         <SectionHeading id="language-example" level="h2" title="Header en inglés" description="La misma composición recibe textos y destinos por props. Sin menú desplegable: los enlaces disponibles caben en una navegación que fluye en varias líneas." />
       </Section>
-      <Header locale="en" links={[{ label: 'Typography', href: '#type' }]} />
+      <Header locale="en" />
+      <Section id="business-preview" tone="dark" aria-labelledby="challenges-preview-heading">
+        <SectionHeading id="challenges-preview-heading" label="WF-P002-003.C / ChallengeList" title="Desafíos: muestra de dos elementos." />
+        <div class="mt-10"><ChallengeList items={businessContent.es.challenges.items.slice(0, 2)} /></div>
+      </Section>
+      <Section aria-labelledby="service-preview-heading">
+        <SectionHeading id="service-preview-heading" label="ServiceCard / Informativa" title="Una capacidad, sin interacción ficticia." />
+        <div class="mt-10 max-w-2xl"><ServiceCard service={businessContent.es.services.items[3]} number={4} capabilitiesLabel={businessContent.es.services.capabilitiesLabel} /></div>
+      </Section>
+      <Section tone="dark" aria-labelledby="process-preview-heading">
+        <SectionHeading id="process-preview-heading" label="ProcessSteps + DigitalEmpowerment" title="Metodología y autonomía." />
+        <div class="mt-10"><ProcessSteps items={businessContent.es.approach.steps.slice(0, 2)} /></div>
+        <div class="mt-12"><DigitalEmpowerment headingId="empowerment-preview-heading" content={businessContent.es.approach.empowerment} /></div>
+      </Section>
     </main>
   </body>
 </html>

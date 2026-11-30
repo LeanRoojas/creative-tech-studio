@@ -1,0 +1,16 @@
+---
+import Section from './Section.astro';
+import SectionHeading from './SectionHeading.astro';
+import ProcessSteps from './ProcessSteps.astro';
+import DigitalEmpowerment from './DigitalEmpowerment.astro';
+import type { businessContent } from '../content/business';
+import type { Locale } from '../config/site';
+interface Props { content: typeof businessContent[Locale]['approach'] }
+const { content } = Astro.props;
+---
+<Section id="approach" tone="dark" aria-labelledby="approach-heading">
+  <SectionHeading id="approach-heading" label={content.label} title={content.title} />
+  <div class="mt-10"><ProcessSteps items={content.steps} /></div>
+  <div class="empowerment-wrap"><DigitalEmpowerment content={content.empowerment} /></div>
+</Section>
+<style>.empowerment-wrap { margin-top: var(--section-space); }</style>

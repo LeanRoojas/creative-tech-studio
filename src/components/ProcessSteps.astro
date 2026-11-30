@@ -1,0 +1,21 @@
+---
+import type { EditorialItem } from '../content/business';
+interface Props { items: readonly EditorialItem[] }
+const { items } = Astro.props;
+---
+<ol class="process-steps" role="list">
+  {items.map((step, index) => <li>
+    <span class="text-small text-sand" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+    <div><h3>{step.title}</h3><p class="mt-4 text-sand">{step.description}</p></div>
+  </li>)}
+</ol>
+<style>
+  .process-steps { display: grid; gap: 1.5rem; }
+  li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  li > span { padding-top: .3rem; }
+  @media (min-width: 75rem) {
+    .process-steps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 2rem; }
+    li { display: block; }
+    li > span { display: block; padding-top: 0; margin-bottom: 1.5rem; }
+  }
+</style>

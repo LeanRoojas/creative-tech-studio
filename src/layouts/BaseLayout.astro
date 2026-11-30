@@ -4,8 +4,9 @@ import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 import type { Locale } from '../config/site';
 import { siteContent } from '../content/site';
-interface Props { locale: Locale; title: string; description: string; languagePaths?: Partial<Record<Locale, string>> }
-const { locale, title, description, languagePaths } = Astro.props;
+import type { NavigationItem } from '../config/navigation';
+interface Props { locale: Locale; title: string; description: string; languagePaths?: Partial<Record<Locale, string>>; navigationLinks?: readonly NavigationItem[] }
+const { locale, title, description, languagePaths, navigationLinks } = Astro.props;
 ---
 <!doctype html>
 <html lang={locale}>
@@ -19,8 +20,8 @@ const { locale, title, description, languagePaths } = Astro.props;
   </head>
   <body id="top">
     <a class="skip-link" href="#main">{siteContent[locale].skip}</a>
-    <Header locale={locale} languagePaths={languagePaths} />
+    <Header locale={locale} languagePaths={languagePaths} links={navigationLinks} />
     <main id="main" tabindex="-1"><slot /></main>
-    <Footer locale={locale} />
+    <Footer locale={locale} links={navigationLinks} />
   </body>
 </html>

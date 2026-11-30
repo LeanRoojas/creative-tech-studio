@@ -1,0 +1,17 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import type { EmpowermentContent } from '../content/business';
+interface Props { content: EmpowermentContent; headingId?: string }
+const { content, headingId = 'empowerment-heading' } = Astro.props;
+---
+<aside class="surface-sand empowerment" aria-labelledby={headingId}>
+  <SectionHeading id={headingId} level="h3" label={content.label} title={content.title} description={content.description} />
+  <ul class="principles" role="list">{content.principles.map(principle => <li>{principle}</li>)}</ul>
+</aside>
+<style>
+  .empowerment { display: grid; gap: 2rem; padding: var(--gutter); border-left: .25rem solid var(--color-accent); }
+  .principles { display: grid; align-content: center; gap: 1rem; }
+  .principles li { padding-left: 1rem; position: relative; }
+  .principles li::before { content: ''; position: absolute; left: 0; top: .7em; width: .25rem; height: .25rem; background: currentColor; }
+  @media (min-width: 64rem) { .empowerment { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 3rem; } }
+</style>

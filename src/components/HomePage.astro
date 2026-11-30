@@ -1,12 +1,44 @@
 ---
+import { Picture } from 'astro:assets';
+import challengesPhotograph from '../assets/business-challenges.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from './Hero.astro';
+import Section from './Section.astro';
+import SectionHeading from './SectionHeading.astro';
+import ChallengeList from './ChallengeList.astro';
+import Services from './Services.astro';
+import Approach from './Approach.astro';
 import { homeContent } from '../content/home';
+import { businessContent } from '../content/business';
+import { siteContent } from '../content/site';
+import { getHomeNavigation } from '../config/navigation';
 import type { Locale } from '../config/site';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const text = homeContent[locale];
+const business = businessContent[locale];
+const navigation = getHomeNavigation(locale, siteContent[locale].sections, 'home');
 ---
-<BaseLayout locale={locale} title={text.title} description={text.description}>
+<BaseLayout locale={locale} title={text.title} description={text.description} navigationLinks={navigation}>
   <Hero content={text.hero} />
+  <Section tone="dark" aria-labelledby="challenges-heading">
+    <div class="challenges-layout">
+      <div class="challenges-intro">
+        <SectionHeading id="challenges-heading" label={business.challenges.label} title={business.challenges.title} description={business.challenges.description} />
+        <Picture src={challengesPhotograph} alt={business.challenges.photoAlt} formats={['webp']} fallbackFormat="jpg"
+          width={1080} height={720} widths={[320, 480, 768, 1080, 1440]} fit="cover" position="center"
+          sizes="(min-width: 82rem) 32rem, (min-width: 64rem) calc(45vw - 4.5rem), calc(100vw - 2 * clamp(1.25rem, .75rem + 2.5vw, 3rem))"
+          loading="lazy" decoding="async" quality={80} class="challenges-image" />
+      </div>
+      <ChallengeList items={business.challenges.items} />
+    </div>
+  </Section>
+  <Services content={business.services} />
+  <Approach content={business.approach} />
 </BaseLayout>
+<style>
+  .challenges-layout { display: grid; align-items: start; gap: 3rem; }
+  .challenges-intro { display: grid; gap: 2rem; min-width: 0; }
+  .challenges-intro :global(.challenges-image) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: center; border-radius: var(--radius-panel); }
+  @media (min-width: 64rem) { .challenges-layout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 4rem; } }
+</style>

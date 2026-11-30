@@ -4,13 +4,13 @@ import Navigation from './Navigation.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import { site, type Locale } from '../config/site';
 import { siteContent } from '../content/site';
-import type { NavigationItem } from '../config/navigation';
+import { getHomeNavigation, type NavigationItem } from '../config/navigation';
 interface Props {
   locale: Locale;
   links?: readonly NavigationItem[];
   languagePaths?: Partial<Record<Locale, string>>;
 }
-const { locale, links = siteContent[locale].links, languagePaths } = Astro.props;
+const { locale, links = getHomeNavigation(locale, siteContent[locale].sections), languagePaths } = Astro.props;
 const text = siteContent[locale];
 ---
 <header lang={locale} class="surface-light site-header">

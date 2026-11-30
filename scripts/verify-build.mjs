@@ -24,6 +24,34 @@ try {
     assert.equal((html.match(/<h1\b/g) ?? []).length, 1, 'One page heading');
     assert(html.includes('<header') && html.includes('<footer'));
     assert(!html.includes('Development baseline') && !html.includes('Base de desarrollo'));
+    for (const id of ['services', 'approach', 'challenges-heading']) {
+      assert.equal([...html.matchAll(new RegExp('\\bid="' + id + '"', 'g'))].length, 1, 'Unique section target: ' + id);
+    }
+    assert(html.indexOf('id="challenges-heading"') < html.indexOf('id="services"') && html.indexOf('id="services"') < html.indexOf('id="approach"'), 'Commercial section order');
+    const listContent = className => {
+      const match = html.match(new RegExp('<ol\\b[^>]*class="[^"]*\\b' + className + '\\b[^"]*"[^>]*>([\\s\\S]*?)</ol>'));
+      assert(match, 'List exists: ' + className);
+      return match[1];
+    };
+    const challenges = listContent('challenge-list');
+    const process = listContent('process-steps');
+    assert.equal((challenges.match(/<li\b/g) ?? []).length, 5, 'Five challenges');
+    assert.equal((html.match(/<article\b[^>]*class="[^"]*\bservice-card\b/g) ?? []).length, 4, 'Four service lines');
+    assert.equal((process.match(/<li\b/g) ?? []).length, 5, 'Five ordered process steps');
+    assert.deepEqual([...process.matchAll(/<h3\b[^>]*>([^<]+)<\/h3>/g)].map(match => match[1]), lang === 'es' ? ['Comprender', 'Diseñar', 'Construir', 'Validar', 'Evolucionar'] : ['Understand', 'Design', 'Build', 'Validate', 'Evolve']);
+    const approach = html.match(/<section\b[^>]*id="approach"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert(approach?.includes('<aside') && approach.includes('id="empowerment-heading"'), 'Empowerment belongs to Approach');
+    const principles = approach.match(/<ul\b[^>]*class="[^"]*\bprinciples\b[^>]*>([\s\S]*?)<\/ul>/)?.[1];
+    assert.equal((principles?.match(/<li\b/g) ?? []).length, 4, 'Four empowerment principles');
+    for (const section of ['services', 'approach']) {
+      assert.equal((html.match(new RegExp('href="#' + section + '"', 'g')) ?? []).length, 2, 'Header and Footer navigate to ' + section);
+    }
+    for (const landmark of ['header', 'footer']) {
+      const region = html.match(new RegExp('<' + landmark + '\\b[^>]*>([\\s\\S]*?)</' + landmark + '>'))?.[1];
+      assert(region?.includes('href="#services"') && region.includes('href="#approach"'), 'Both destinations in ' + landmark);
+    }
+    assert(!/\b(?:href="#|id=")(work|about|experience|contact)\b/.test(html), 'Deferred destinations absent');
+    assert(html.includes(lang === 'es' ? 'Capacidades creativas en desarrollo.' : 'Creative capabilities in development.'), 'Creative line is emerging');
     for (const href of [...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(match => match[1])) {
       if (href.startsWith('#')) assert(html.includes('id="' + href.slice(1) + '"'), 'Anchor target: ' + href);
       else {
@@ -33,12 +61,15 @@ try {
     }
     assert(!/href="#(contact|work)"/.test(html), 'Deferred hero CTAs must stay hidden');
     const images = [...html.matchAll(/<img\b[^>]*>/g)].map(match => match[0]);
-    assert.equal(images.length, 1, 'One editorial hero image');
+    assert.equal(images.length, 2, 'Hero and challenges editorial images');
     for (const attribute of ['width="1080"', 'height="1350"', 'loading="eager"', 'fetchpriority="high"']) assert(images[0].includes(attribute));
+    for (const attribute of ['width="1080"', 'height="720"', 'loading="lazy"', 'decoding="async"']) assert(images[1].includes(attribute), 'Challenges image: ' + attribute);
+    for (const image of images) assert(/\balt="[^"]+"/.test(image), 'Contextual image alternative');
+    assert(html.indexOf('id="challenges-heading"') < html.indexOf(images[1]) && html.indexOf(images[1]) < html.indexOf('class="challenge-list"'), 'Challenges introduction, image and list order');
     const imagePaths = new Set([...html.matchAll(/(?:src|srcset)="([^"]+)"/g)].flatMap(match => match[1].split(',').map(entry => entry.trim().split(/\s+/)[0])));
     assert([...imagePaths].some(path => path.endsWith('.webp')) && [...imagePaths].some(path => path.endsWith('.jpg')));
     for (const imagePath of imagePaths) {
-      assert(imagePath.startsWith('/_astro/'), 'Hero images must be local');
+      assert(imagePath.startsWith('/_astro/'), 'Editorial images must be local');
       assert.equal((await fetch('http://127.0.0.1:4329' + imagePath)).status, 200);
     }
     assert(!/href="[^"]*(lab|journal|solutions)/i.test(html));
@@ -57,7 +88,7 @@ try {
         assert.equal((await fetch(url)).status, 200);
       }
     }
-    console.log('PASS HTTP 200 ' + path + ': lang=' + lang + ', navigation, noindex, Tailwind CSS, fonts, no client JS');
+    console.log('PASS HTTP 200 ' + path + ': lang=' + lang + ', navigation, noindex, Tailwind CSS, fonts, no client JS; 5 challenges, 4 services, 5 steps, empowerment');
   }
   for (const path of ['/lab/', '/en/lab/', '/journal/', '/solutions/', '/dev/design-system/']) assert.equal((await fetch('http://127.0.0.1:4329' + path)).status, 404);
   assert(!fs.existsSync('dist/dev'), 'Development routes must not be emitted');

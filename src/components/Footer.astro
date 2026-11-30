@@ -3,9 +3,9 @@ import Container from './Container.astro';
 import Navigation from './Navigation.astro';
 import { site, type Locale } from '../config/site';
 import { siteContent } from '../content/site';
-import type { NavigationItem } from '../config/navigation';
+import { getHomeNavigation, type NavigationItem } from '../config/navigation';
 interface Props { locale: Locale; links?: readonly NavigationItem[]; topHref?: string }
-const { locale, links = siteContent[locale].links, topHref = '#top' } = Astro.props;
+const { locale, links = getHomeNavigation(locale, siteContent[locale].sections), topHref = '#top' } = Astro.props;
 const text = siteContent[locale];
 ---
 <footer lang={locale} class="surface-dark site-footer">

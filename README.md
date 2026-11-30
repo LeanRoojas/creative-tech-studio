@@ -1,6 +1,6 @@
 # Creative Tech Studio
 
-Fundamentos WF-P002-003.A y corrección Sand 003.A.1 aprobados e integrados. WF-P002-003.B transforma el bootstrap en la primera composición del portfolio: Header, Hero editorial y Footer, con aprobación visual y funcional del PO e integración autorizada.
+WF-P002-003.A, A.1 y B aprobados e integrados. WF-P002-003.C y C.1 amplían la composición con desafíos, servicios, metodología, autonomía digital y fotografía contextual; cuentan con aprobación visual/funcional del PO, revisión técnica favorable y autorización de integración conjunta.
 
 ## Entorno y comandos
 
@@ -21,10 +21,12 @@ Dependencias directas exactas: Astro 7.4.13, Tailwind CSS y @tailwindcss/vite 4.
 
 - src/config/site.ts: locales ES/EN y Creative Lab deshabilitado.
 - src/content/site.ts y home.ts: textos compartidos y de homepage, tipados por idioma.
+- src/content/business.ts: contenido ES/EN de desafíos, servicios, pasos y autonomía, con cantidades comprobadas por tipos.
 - src/layouts/BaseLayout.astro: documento, metadatos noindex y navegación nativa.
 - src/components/HomePage.astro: composición única consumida por ES/EN.
 - src/components/{Header,Navigation,LanguageSwitcher,Hero,Footer}.astro: estructura del producto.
-- src/config/navigation.ts: identificadores previstos; sin enlaces a secciones ausentes.
+- src/components/{ChallengeList,Services,ServiceCard,Approach,ProcessSteps,DigitalEmpowerment}.astro: composición comercial de C.
+- src/config/navigation.ts: destinos disponibles services/approach e identificadores futuros reservados, sin publicar secciones ausentes. Genera fragmentos para homepage y destinos /#… o /en/#… para otras páginas.
 - src/assets/editorial-workspace.jpg: fotografía de ambientación local; procedencia en docs/WF-P002-003B.md.
 - src/pages/index.astro y src/pages/en/index.astro: únicas rutas de producción.
 - src/styles/global.css: paleta Organic Technology, roles semánticos, tipografía y fundamentos de layout.
@@ -42,13 +44,13 @@ Tokens aprobados: Ivory #F5F1E8, Sand #CBC3B3, Green #48594C, Terracotta #C17C5D
 
 ## Límites y pendientes
 
-Lab apagado y sin rutas, enlaces ni assets publicados. Su funcionalidad corresponde a 003. Sin backend, BD, CMS, auth, analytics, SPA, casos, servicios completos, contacto ni datos privados. Sin Docker, Coolify, infraestructura, despliegue o CI. Documentos privados de contexto excluidos del repositorio.
+Lab apagado y sin rutas, enlaces ni assets publicados. Su funcionalidad corresponde a 003. Sin backend, BD, CMS, auth, analytics, SPA, casos, contacto ni datos privados. Sin Docker, Coolify, infraestructura, despliegue o CI. Documentos privados de contexto excluidos del repositorio.
 
-La iteración B implementa solo Layout, Navigation y Hero. No existen aún #contact o #work: sus CTA están preparados en contenido pero no se renderizan sin href. Navigation no emite un menú vacío; Header muestra LR. e idiomas, sin desplegable ni JavaScript cliente. Las siguientes secciones e iteraciones requieren autorización propia del PO. QA integral, Lighthouse y WCAG corresponde a 005; este incremento no declara esos resultados. Sin nombre o logo definitivo ni datos de contacto inventados.
+El orden actual es Header, Hero, Your Challenges, Services, Approach (incluye Digital Empowerment), Footer. Header y Footer ofrecen únicamente Servicios/Metodología o Services/Approach. No existen aún #contact o #work: los CTA del Hero siguen preparados en contenido y ocultos. La navegación se distribuye en líneas sin desplegable ni JavaScript cliente. Las tarjetas de servicios son informativas y la línea creativa se identifica como capacidad en desarrollo. Las siguientes secciones e iteraciones requieren autorización propia del PO. QA integral, Lighthouse y WCAG corresponde a 005; este incremento no declara esos resultados. Sin nombre o logo definitivo ni datos de contacto inventados.
 
 Documentación técnica: https://docs.astro.build/en/install-and-setup/ y https://docs.astro.build/en/guides/styling/#tailwind. Versiones y engines consultados mediante npm view.
 
-Ver docs/validation.md para el bootstrap, docs/WF-P002-003A.md para los fundamentos y docs/WF-P002-003B.md para Layout y Hero.
+Ver docs/validation.md para el bootstrap, docs/WF-P002-003A.md para los fundamentos, docs/WF-P002-003B.md para Layout/Hero y docs/WF-P002-003C.md para Business & Services.
 
 ## Design Playground (solo desarrollo)
 

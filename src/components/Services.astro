@@ -1,0 +1,19 @@
+---
+import Section from './Section.astro';
+import SectionHeading from './SectionHeading.astro';
+import ServiceCard from './ServiceCard.astro';
+import type { businessContent } from '../content/business';
+import type { Locale } from '../config/site';
+interface Props { content: typeof businessContent[Locale]['services'] }
+const { content } = Astro.props;
+---
+<Section id="services" aria-labelledby="services-heading">
+  <SectionHeading id="services-heading" label={content.label} title={content.title} description={content.description} />
+  <div class="services-grid mt-10">
+    {content.items.map((service, index) => <ServiceCard service={service} number={index + 1} capabilitiesLabel={content.capabilitiesLabel} />)}
+  </div>
+</Section>
+<style>
+  .services-grid { display: grid; gap: 1.5rem; }
+  @media (min-width: 48rem) { .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
